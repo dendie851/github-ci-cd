@@ -32,3 +32,10 @@ jobs:
         with:
           name: web-build-html
           path: dist/
+
+      - name: Deploy to Vercel
+              if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+              run: npx --yes vercel deploy dist --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+              env:
+                VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+                VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
