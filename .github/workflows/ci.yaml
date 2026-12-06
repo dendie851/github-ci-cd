@@ -30,7 +30,7 @@ jobs:
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
-        with:
+        with:g
           name: web-build-html
           path: dist/
 
