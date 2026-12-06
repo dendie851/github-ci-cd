@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    
+
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -39,4 +39,6 @@ jobs:
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: npx --yes vercel deploy dist --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          rm -rf .git
+          npx --yes vercel deploy dist --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
