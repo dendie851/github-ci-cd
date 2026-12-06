@@ -1,0 +1,12 @@
+{
+    "name": "github-ci-cd",
+    "version": "1.0.0",
+    "private": true,
+    "dependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "scripts": {
+        "build": "node -e \"const fs = require('fs'), { execSync } = require('child_process'); fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/entry.jsx', 'import React from \\'react\\'; import { createRoot } from \\'react-dom/client\\'; import App from \\'../src/App.jsx\\'; createRoot(document.getElementById(\\'root\\')).render(<App />);'); execSync('npx --yes esbuild dist/entry.jsx --bundle --minify --outfile=dist/bundle.js --jsx=automatic', { stdio: 'inherit' }); fs.rmSync('dist/entry.jsx'); fs.writeFileSync('dist/index.html', '<!doctype html><html><head><meta charset=\\\"utf-8\\\"><title>Demo Build CI</title></head><body><div id=\\\"root\\\"></div><script src=\\\"./bundle.js\\\"></script></body></html>');\""
+    }
+}
