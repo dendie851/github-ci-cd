@@ -2,6 +2,8 @@
 
 Panduan ini disusun sebagai dokumentasi konseptual sekaligus praktik DevOps *end-to-end* mulai dari pengelolaan kode sumber (*source code*), kolaborasi tim, hingga otomatisasi **Auto CI** (*Continuous Integration*) dan **Auto CD** (*Continuous Deployment*). Secara umum, alur DevOps bekerja dengan memantau perubahan pada *trigger branch* di repositori Git, menjalankan proses **Auto CI** (pengujian unit, pengecekan keamanan dan kualitas kode, serta *build*/*compile* artefak siap pakai), lalu meneruskannya ke **Auto CD** untuk mengirim hasil *build* secara otomatis ke berbagai target infrastruktur server (seperti *Dedicated Server*, *VM*, *Docker*, *Kubernetes*, maupun *cloud hosting*) melalui protokol seperti SSH atau HTTP/*webhook*. Sebagai simulasi praktis, repositori ini menggunakan **Git**, **GitHub**, **GitHub Actions** (untuk *build* aplikasi Node.js/React ke folder `dist/`), dan **Vercel** sebagai target server simulasi.
 
+> **Video Demo:** Tonton praktik lengkap alur kerja pada panduan ini melalui YouTube: [Demo DevOps - GitHub Source, Auto CI & Auto CD ke Vercel](https://www.youtube.com/watch?v=TFnVJXIf5ts)
+
 ---
 
 ## Daftar Isi
@@ -30,7 +32,7 @@ Panduan ini disusun sebagai dokumentasi konseptual sekaligus praktik DevOps *end
     - [3.4.1 Setup Project Vercel dan Deploy Awal](#341-setup-project-vercel-dan-deploy-awal)
     - [3.4.2 Pengambilan Credentials dan GitHub Secrets](#342-pengambilan-credentials-dan-github-secrets)
     - [3.4.3 Update Pipeline CD dan Verifikasi Auto Deploy](#343-update-pipeline-cd-dan-verifikasi-auto-deploy)
-- [4. Referensi Konfigurasi dan Catatan Folder Aktual](#4-referensi-konfigurasi-dan-catatan-folder-aktual)
+
   - [4.1 Ringkasan Konfigurasi Proyek](#41-ringkasan-konfigurasi-proyek)
   - [4.2 Catatan Penyesuaian Nama File di Folder ss](#42-catatan-penyesuaian-nama-file-di-folder-ss)
 
@@ -440,15 +442,3 @@ jobs:
 
 > **Catatan keamanan YAML:** Pada file `.github/workflows/ci.yaml` lokal, pastikan baris `with:` pada step `Upload build artifact` tidak memiliki karakter tambahan agar sintaks YAML tetap valid saat dijalankan oleh GitHub Actions.
 
-### 4.2 Catatan Penyesuaian Nama File di Folder ss
-
-Berikut daftar penyesuaian antara penamaan referensi awal dengan nama file aktual di folder `design/` dan `ss/` agar seluruh gambar dapat tampil sempurna di Markdown:
-
-1. **Folder `design/`:** Terdapat 2 gambar arsitektur berformat `.png`, yaitu `design/flow-source-code-ci-cd.png` dan `design/flow-pull-request.png`.
-2. **Awal Bagian 2 (Nomor 9):** Pada instruksi awal tertulis `9-github-show-repository-dan-cek-perubahan.png`, sedangkan file aktual nomor 9 di folder `ss/` adalah `ss/9-github-set-branch-rules-require-pull.png`.
-3. **Penomoran Ganda (22, 44, dan 54):** Terdapat dua file untuk masing-masing nomor berikut yang seluruhnya sudah disisipkan sesuai urutan proses aktual:
-   - Nomor 22: `ss/22-github-collabolator-update-file-app-2.png` dan `ss/22-github-collabolator-update-file-add-and-commit.png`
-   - Nomor 44: `ss/44-github-owner-action-ci-run-build-sampe-nodejs-program-to-dist-success.png` dan `ss/44-github-owner-action-ci-run-build-sampe-nodejs-program-to-dist-success-2.png`
-   - Nomor 54: `ss/54-github-auto-cd-use-vercel-server-setup-get-project-id.png` dan `ss/54-github-auto-cd-use-vercel-server-setup-get-team-id.png`
-4. **Spasi pada Nama File 30–32:** File `30-github-collabolator-creat-pull-request-ke -branc-main.png`, `31-github-collabolator-creat-pull-request-ke -branc-main-2.png`, dan `32-github-collabolator-creat-pull-request-ke -branc-main-2-waiting-approve-merge.png` memiliki spasi sebelum `-branc-main`. Pada path Markdown, spasi tersebut di-encode menjadi `%20` agar gambar tetap dirender dengan benar di GitHub maupun editor Markdown lainnya.
-5. **Ejaan Nama File Aktual:** Beberapa file di folder `ss/` menggunakan ejaan asli pembuat dokumentasi (seperti `collabolator`, `colabolator`, `indentitas`, `creata`, `creat`, `chec`, `chekc`, `packedjson`, `alread`, `sampe`, `arifitact`, `onlline`, `secreat`, `succes`). Seluruh path di `README.md` telah disesuaikan persis dengan nama file aktual di dalam folder `ss/`.
