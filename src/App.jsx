@@ -16,7 +16,8 @@ export default function App() {
   return (
     <main style={{ fontFamily: "sans-serif", maxWidth: 480, margin: "40px auto" }}>
       <h1>Demo Build, CI & CD</h1>
-      <p>Counter: <strong>{total}</strong></p>
+      <h2>Menambahk Feature ini dari colaborator harun</h2>	 
+     <p>Counter: <strong>{total}</strong></p>
       <button onClick={() => setTotal((n) => tambahAngka(n))}>
         Tambah (+1)
       </button>
