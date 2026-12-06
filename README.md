@@ -1,6 +1,6 @@
 # Panduan Teknis DevOps: GitHub Source, Auto CI, dan Auto CD ke Vercel
 
-Panduan ini disusun sebagai dokumentasi praktis alur kerja DevOps end-to-end menggunakan **Git**, **GitHub**, **GitHub Actions**, dan **Vercel** sebagai target server simulasi. Materi mencakup pengelolaan kode sumber (*source code*), kolaborasi tim yang aman dari bentrok (*conflict*), proses *Continuous Integration (CI)* untuk *build* aplikasi Node.js/React ke folder `dist/`, hingga *Continuous Deployment (CD)* otomatis ke server Vercel.
+Panduan ini disusun sebagai dokumentasi konseptual sekaligus praktik DevOps *end-to-end* mulai dari pengelolaan kode sumber (*source code*), kolaborasi tim, hingga otomatisasi **Auto CI** (*Continuous Integration*) dan **Auto CD** (*Continuous Deployment*). Secara umum, alur DevOps bekerja dengan memantau perubahan pada *trigger branch* di repositori Git, menjalankan proses **Auto CI** (pengujian unit, pengecekan keamanan dan kualitas kode, serta *build*/*compile* artefak siap pakai), lalu meneruskannya ke **Auto CD** untuk mengirim hasil *build* secara otomatis ke berbagai target infrastruktur server (seperti *Dedicated Server*, *VM*, *Docker*, *Kubernetes*, maupun *cloud hosting*) melalui protokol seperti SSH atau HTTP/*webhook*. Sebagai simulasi praktis, repositori ini menggunakan **Git**, **GitHub**, **GitHub Actions** (untuk *build* aplikasi Node.js/React ke folder `dist/`), dan **Vercel** sebagai target server simulasi.
 
 ---
 
@@ -42,14 +42,28 @@ Pipeline yang dibangun pada repositori ini menghubungkan aktivitas pengkodean de
 
 ### 1.1 Diagram Alur Source Code, Auto CI, dan Auto CD
 
-Diagram berikut menggambarkan alur utama dari perubahan *source code* pada *trigger branch* (`main`), diteruskan ke proses **Auto CI** (pengujian/kualitas/build artefak), dan diakhiri dengan **Auto CD** menuju target server/infrastruktur deploy:
+Diagram berikut menggambarkan konsep arsitektur **Source Code -> Auto CI -> Auto CD** secara global sebelum diterapkan pada simulasi GitHub Actions dan Vercel:
 
 ![Diagram Alur Source Code, Auto CI, dan Auto CD](design/flow-source-code-ci-cd.png)
 
-Secara ringkas, alurnya adalah:
-1. **Source Code Program:** Perubahan masuk ke *branch* pemicu (`main`), baik melalui *pull request* maupun *push/merge* ke `main`.
-2. **Auto CI Running:** GitHub Actions menyiapkan lingkungan Node.js, menginstal dependensi, dan mem-build aplikasi ke folder `dist/` sebagai *artifact* yang siap diunduh dan diuji.
-3. **Auto CD Running:** Setelah proses *build* sukses pada *branch* `main`, langkah deployment mengirimkan hasil *build* (`dist/`) ke server target (dalam simulasi ini menggunakan **Vercel**).
+Secara global, tiga tahapan utama pada diagram tersebut bekerja sebagai berikut:
+
+1. **Source Code Program (`Set Trigger Branch`, contoh: `main branch`):**
+   Seluruh kode sumber disimpan pada repositori Git dan ditentukan *branch* pemicunya (*trigger branch*, umumnya `main`). Setiap kali ada perubahan kode yang masuk ke *branch* tersebut (melalui *push* maupun *merge* Pull Request), pipeline otomatisasi langsung terpicu.
+
+2. **Auto CI Running (*Continuous Integration* secara global):**
+   Auto CI adalah proses otomatis yang berjalan di server pipeline begitu *trigger branch* menerima perubahan kode. Tujuannya memvalidasi kode dan menghasilkan paket aplikasi yang siap dijalankan. Output dari Auto CI secara umum meliputi:
+   - **Running Unit Testing:** Menjalankan pengujian otomatis pada unit/fungsi kode untuk memastikan logika berjalan sesuai harapan.
+   - **Running Test Security & Quality Code:** Memindai potensi celah keamanan (*vulnerability*), bug, serta memeriksa standar kualitas penulisan kode.
+   - **Build Output:** Mengemas aplikasi beserta dependensinya menjadi artefak siap distribusi, seperti *Docker Container*, arsip `.tar` / `.zip`, atau paket web statis.
+   - **Compile Program:** Mengompilasi *source code* menjadi file biner/installer siap eksekusi sesuai sistem target, misalnya `.exe` untuk Windows atau `.deb` untuk Linux.
+
+3. **Auto CD Running (*Continuous Deployment* secara global):**
+   Auto CD adalah tahap lanjutan otomatis setelah Auto CI dinyatakan sukses. Proses ini bertugas mengirimkan hasil *build* atau artefak aplikasi ke lingkungan server tanpa perlu menyalin file secara manual:
+   - **Target Deploy:** Dapat diarahkan ke berbagai jenis infrastruktur, antara lain *Dedicated Server*, *Shared Hosting*, *Virtual Machine (VM)*, *Kubernetes*, *OpenShift*, *Docker*, maupun layanan *cloud* modern.
+   - **Protocol Deploy:** Pengiriman ke server tujuan dapat menggunakan protokol **SSH**, **HTTP (*webhook*)**, API/CLI penyedia layanan, dan protokol distribusi lainnya.
+
+> **Penerapan pada Simulasi Ini:** Pada praktik step-by-step di repositori ini, konsep global tersebut disimulasikan menggunakan **GitHub Actions** untuk mem-build aplikasi Node.js/React ke folder `dist/` sebagai *artifact* siap unduh/uji, dan **Vercel** sebagai target server simulasi yang menerima deploy otomatis melalui Vercel CLI/API.
 
 ### 1.2 Diagram Alur Kolaborasi Tim dan Pull Request
 
@@ -85,9 +99,9 @@ Ketika beberapa orang mengerjakan proyek yang sama secara bersamaan, risiko terb
 
 ### 2.3 Continuous Integration dengan GitHub Actions
 
-**Continuous Integration (CI)** adalah praktik mengotomatiskan proses integrasi, verifikasi, dan *build* kode setiap kali ada perubahan pada repositori (misalnya saat terjadi `pull_request` atau `push` ke *branch* `main`).
+Secara global, **Continuous Integration (CI)** adalah praktik DevOps yang mengotomatiskan penggabungan, pengujian (*unit test*, *security & code quality test*), serta kompilasi/*build* kode (menjadi *Docker Container*, `.tar`, `.zip`, `.exe`, `.deb`, atau paket distribusi lainnya) setiap kali ada perubahan pada *trigger branch*. Dengan Auto CI, kesalahan kode terdeteksi lebih awal sebelum aplikasi masuk ke server produksi.
 
-Pada proyek ini, workflow CI didefinisikan di `.github/workflows/ci.yaml` dan berjalan di runner `ubuntu-latest` milik GitHub Actions dengan tahapan:
+Pada simulasi proyek ini, workflow CI didefinisikan di `.github/workflows/ci.yaml` dan berjalan di runner `ubuntu-latest` milik GitHub Actions saat terjadi `pull_request` atau `push` ke *branch* `main` dengan tahapan:
 1. **Checkout Code:** Mengambil kode terbaru dari repositori menggunakan `actions/checkout@v4`.
 2. **Setup Node.js:** Menyiapkan runtime Node.js versi 22 menggunakan `actions/setup-node@v4`.
 3. **Install Dependencies:** Menjalankan `npm install` untuk menginstal pustaka (`react`, `react-dom`, dan dependensi build).
@@ -96,9 +110,9 @@ Pada proyek ini, workflow CI didefinisikan di `.github/workflows/ci.yaml` dan be
 
 ### 2.4 Continuous Deployment ke Vercel
 
-**Continuous Deployment (CD)** adalah kelanjutan dari CI yang mengotomatiskan proses pengiriman (*deploy*) hasil *build* yang sudah lolos tahap CI ke lingkungan produksi (*server*), tanpa intervensi manual.
+Secara global, **Continuous Deployment (CD)** adalah kelanjutan dari Auto CI yang mengotomatiskan proses pengiriman (*deploy*) artefak hasil *build* yang sudah lolos verifikasi langsung ke server target—baik berupa *Dedicated Server*, *Shared Hosting*, *VM*, *Docker*, *Kubernetes*, *OpenShift*, maupun platform *cloud*—menggunakan protokol seperti SSH, HTTP (*webhook*), atau API/CLI tanpa intervensi manual.
 
-Dalam panduan ini, **Vercel** digunakan sebagai target server simulasi untuk menghosting aplikasi web statis hasil build (`dist/`). Alur kerjanya meliputi:
+Dalam simulasi panduan ini, **Vercel** digunakan sebagai target server untuk menghosting aplikasi web statis hasil build (`dist/`). Alur kerjanya meliputi:
 1. Membuat proyek awal di Vercel dan melakukan deploy uji coba dari folder hasil *build* untuk mendapatkan domain publik (`.vercel.app`).
 2. Mengambil kredensial integrasi dari Vercel: `Project ID`, `Team/Org ID`, dan `API Token`.
 3. Menyimpan ketiga kredensial tersebut secara aman di **GitHub Repository Secrets** (`VERCEL_PROJECT_ID`, `VERCEL_ORG_ID`, `VERCEL_TOKEN`).
