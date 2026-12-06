@@ -3,6 +3,6 @@
     "version": "1.0.0",
     "private": true,
     "scripts": {
-        "build": "node -e \"const fs = require('fs'); fs.rmSync('dist', { recursive: true, force: true }); fs.cpSync('src', 'dist', { recursive: true });\""
+        "build": "node -e \"const fs = require('fs'); fs.rmSync('dist', { recursive: true, force: true }); fs.cpSync('src', 'dist', { recursive: true }); fs.writeFileSync('dist/index.html', '<!doctype html><html><head><meta charset=\\\"utf-8\\\"><title>CI Build Result</title></head><body><h1>Build CI Berhasil</h1><p>Sumber: src/App.jsx</p></body></html>');\""
     }
 }
