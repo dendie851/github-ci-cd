@@ -32,10 +32,6 @@ Panduan ini disusun sebagai dokumentasi konseptual sekaligus praktik DevOps *end
     - [3.4.1 Setup Project Vercel dan Deploy Awal](#341-setup-project-vercel-dan-deploy-awal)
     - [3.4.2 Pengambilan Credentials dan GitHub Secrets](#342-pengambilan-credentials-dan-github-secrets)
     - [3.4.3 Update Pipeline CD dan Verifikasi Auto Deploy](#343-update-pipeline-cd-dan-verifikasi-auto-deploy)
-
-  - [4.1 Ringkasan Konfigurasi Proyek](#41-ringkasan-konfigurasi-proyek)
-  - [4.2 Catatan Penyesuaian Nama File di Folder ss](#42-catatan-penyesuaian-nama-file-di-folder-ss)
-
 ---
 
 ## 1. Pendahuluan dan Arsitektur Sistem
